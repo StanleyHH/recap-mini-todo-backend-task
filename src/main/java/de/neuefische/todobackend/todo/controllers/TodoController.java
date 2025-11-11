@@ -1,9 +1,9 @@
 package de.neuefische.todobackend.todo.controllers;
 
 import de.neuefische.todobackend.todo.services.TodoService;
-import de.neuefische.todobackend.todo.model.UpdateTodo;
-import de.neuefische.todobackend.todo.model.NewTodo;
-import de.neuefische.todobackend.todo.model.Todo;
+import de.neuefische.todobackend.todo.model.todo.UpdateTodo;
+import de.neuefische.todobackend.todo.model.todo.NewTodo;
+import de.neuefische.todobackend.todo.model.todo.Todo;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;

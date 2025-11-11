@@ -1,4 +1,4 @@
-package de.neuefische.todobackend.todo.model;
+package de.neuefische.todobackend.todo.model.todo;
 
 public record Todo(
         String id,

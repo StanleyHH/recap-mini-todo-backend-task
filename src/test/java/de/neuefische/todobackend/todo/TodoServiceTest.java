@@ -1,11 +1,11 @@
 package de.neuefische.todobackend.todo;
 
-import de.neuefische.todobackend.todo.model.NewTodo;
-import de.neuefische.todobackend.todo.model.TodoStatus;
-import de.neuefische.todobackend.todo.model.UpdateTodo;
+import de.neuefische.todobackend.todo.model.todo.NewTodo;
+import de.neuefische.todobackend.todo.model.todo.TodoStatus;
+import de.neuefische.todobackend.todo.model.todo.UpdateTodo;
 import de.neuefische.todobackend.todo.repositories.TodoRepository;
 import de.neuefische.todobackend.todo.services.IdService;
-import de.neuefische.todobackend.todo.model.Todo;
+import de.neuefische.todobackend.todo.model.todo.Todo;
 import de.neuefische.todobackend.todo.services.TodoService;
 import org.junit.jupiter.api.Test;
 

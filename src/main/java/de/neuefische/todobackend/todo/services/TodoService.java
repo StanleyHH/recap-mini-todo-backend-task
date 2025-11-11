@@ -1,8 +1,8 @@
 package de.neuefische.todobackend.todo.services;
 
-import de.neuefische.todobackend.todo.model.Todo;
-import de.neuefische.todobackend.todo.model.UpdateTodo;
-import de.neuefische.todobackend.todo.model.NewTodo;
+import de.neuefische.todobackend.todo.model.todo.Todo;
+import de.neuefische.todobackend.todo.model.todo.UpdateTodo;
+import de.neuefische.todobackend.todo.model.todo.NewTodo;
 import de.neuefische.todobackend.todo.repositories.TodoRepository;
 import org.springframework.stereotype.Service;
 

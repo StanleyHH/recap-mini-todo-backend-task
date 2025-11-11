@@ -1,7 +1,7 @@
 package de.neuefische.todobackend.todo;
 
-import de.neuefische.todobackend.todo.model.Todo;
-import de.neuefische.todobackend.todo.model.TodoStatus;
+import de.neuefische.todobackend.todo.model.todo.Todo;
+import de.neuefische.todobackend.todo.model.todo.TodoStatus;
 import de.neuefische.todobackend.todo.repositories.TodoRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
