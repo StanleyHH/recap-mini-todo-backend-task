@@ -1,11 +1,12 @@
 package de.neuefische.todobackend.todo;
 
 import de.neuefische.todobackend.todo.model.todo.NewTodo;
+import de.neuefische.todobackend.todo.model.todo.Todo;
 import de.neuefische.todobackend.todo.model.todo.TodoStatus;
 import de.neuefische.todobackend.todo.model.todo.UpdateTodo;
 import de.neuefische.todobackend.todo.repositories.TodoRepository;
+import de.neuefische.todobackend.todo.services.ChatGPTService;
 import de.neuefische.todobackend.todo.services.IdService;
-import de.neuefische.todobackend.todo.model.todo.Todo;
 import de.neuefische.todobackend.todo.services.TodoService;
 import org.junit.jupiter.api.Test;
 
@@ -13,14 +14,19 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 class TodoServiceTest {
 
     TodoRepository todoRepository = mock(TodoRepository.class);
+    ChatGPTService chatGPTService = mock(ChatGPTService.class);
     IdService idService = mock(IdService.class);
-    TodoService todoService = new TodoService(todoRepository, idService);
+    TodoService todoService = new TodoService(todoRepository, chatGPTService, idService);
 
     @Test
     void findAllTodos() {
@@ -44,9 +50,10 @@ class TodoServiceTest {
     @Test
     void addTodo() {
         //GIVEN
-        NewTodo newTodo = new NewTodo("Test-Description", TodoStatus.OPEN);
-        Todo todoToSave = new Todo("Test-Id", "Test-Description", TodoStatus.OPEN);
+        NewTodo newTodo = new NewTodo("Ich geche nah Hause", TodoStatus.OPEN);
+        Todo todoToSave = new Todo("Test-Id", "Ich gehe nach Hause", TodoStatus.OPEN);
 
+        when(chatGPTService.correctGrammar("Ich geche nah Hause")).thenReturn("Ich gehe nach Hause");
         when(idService.randomId()).thenReturn("Test-Id");
         when(todoRepository.save(todoToSave)).thenReturn(todoToSave);
 
@@ -57,6 +64,7 @@ class TodoServiceTest {
         //THEN
         verify(idService).randomId();
         verify(todoRepository).save(todoToSave);
+        verify(chatGPTService).correctGrammar("Ich geche nah Hause");
         assertEquals(todoToSave, actual);
     }
 

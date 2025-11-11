@@ -5,13 +5,19 @@ import de.neuefische.todobackend.todo.model.todo.TodoStatus;
 import de.neuefische.todobackend.todo.repositories.TodoRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.client.AutoConfigureMockRestServiceServer;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 
+import static org.springframework.test.web.client.match.MockRestRequestMatchers.method;
+import static org.springframework.test.web.client.match.MockRestRequestMatchers.requestTo;
+import static org.springframework.test.web.client.response.MockRestResponseCreators.withSuccess;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -22,6 +28,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest
 @AutoConfigureMockMvc
+@AutoConfigureMockRestServiceServer
 class TodoControllerTest {
 
     @Autowired
@@ -29,6 +36,9 @@ class TodoControllerTest {
 
     @Autowired
     TodoRepository todoRepository;
+
+    @Autowired
+    private MockRestServiceServer mockServer;
 
     @Test
     void getAllTodos() throws Exception {
@@ -49,13 +59,51 @@ class TodoControllerTest {
     @DirtiesContext
     void postTodo() throws Exception {
         //GIVEN
+        mockServer.expect(requestTo("https://api.openai.com/v1/chat/completions"))
+                .andExpect(method(HttpMethod.POST))
+                .andRespond(withSuccess("""
+                        {
+                            "id": "chatcmpl-Cag2CaXOXKHVp8t4vMpCgDqiln6ht",
+                            "object": "chat.completion",
+                            "created": 1762857424,
+                            "model": "gpt-5-2025-08-07",
+                            "choices": [
+                                {
+                                    "index": 0,
+                                    "message": {
+                                        "role": "assistant",
+                                        "content": "Ich gehe nach Hause",
+                                        "refusal": null,
+                                        "annotations": []
+                                    },
+                                    "finish_reason": "stop"
+                                }
+                            ],
+                            "usage": {
+                                "prompt_tokens": 48,
+                                "completion_tokens": 206,
+                                "total_tokens": 254,
+                                "prompt_tokens_details": {
+                                    "cached_tokens": 0,
+                                    "audio_tokens": 0
+                                },
+                                "completion_tokens_details": {
+                                    "reasoning_tokens": 192,
+                                    "audio_tokens": 0,
+                                    "accepted_prediction_tokens": 0,
+                                    "rejected_prediction_tokens": 0
+                                }
+                            },
+                            "service_tier": "default",
+                            "system_fingerprint": null
+                        }""", MediaType.APPLICATION_JSON));
 
         //WHEN
         mockMvc.perform(post("/api/todo")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                     {
-                                        "description": "test-description",
+                                        "description": "Ich geche nah Hause",
                                         "status": "OPEN"
                                     }
                                 """)
@@ -64,7 +112,7 @@ class TodoControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(content().json("""
                             {
-                                "description": "test-description",
+                                "description": "Ich gehe nach Hause",
                                 "status": "OPEN"
                             }
                         """))
