@@ -1,9 +1,8 @@
 package de.neuefische.todobackend.todo;
 
+import de.neuefische.todobackend.todo.model.Todo;
 import de.neuefische.todobackend.todo.model.TodoStatus;
 import de.neuefische.todobackend.todo.repositories.TodoRepository;
-import de.neuefische.todobackend.todo.model.Todo;
-import jakarta.servlet.ServletException;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -13,9 +12,13 @@ import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 
-import static org.junit.jupiter.api.Assertions.*;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -120,11 +123,9 @@ class TodoControllerTest {
     @Test
     @DirtiesContext
     void getByIdTest_whenInvalidId_thenStatus404() throws Exception {
-        //GIVEN
-        //WHEN
-
-        assertThrows(ServletException.class, () -> mockMvc.perform(get("/api/todo/1")));
-
+        mockMvc.perform(get("/api/todo/1"))
+                .andExpect(status().isNotFound())
+                .andExpect(content().string("Todo with id: 1 not found!"));
     }
 
 
