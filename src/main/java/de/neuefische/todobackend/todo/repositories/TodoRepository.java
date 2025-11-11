@@ -1,5 +1,6 @@
-package de.neuefische.todobackend.todo;
+package de.neuefische.todobackend.todo.repositories;
 
+import de.neuefische.todobackend.todo.model.Todo;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.stereotype.Repository;
 
